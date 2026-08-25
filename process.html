@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOCHI — Process</title>
+
+<style>
+:root{
+--orange:#ff8a4c;
+--peach:#ffc4a3;
+--yellow:#ffd84d;
+--cream:#fff4df;
+--black:#171717;
+--purple:#c9b8ff;
+--border:3px solid var(--black);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--black);color:var(--cream)}
+a{color:inherit;text-decoration:none}
+.nav{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;background:var(--cream);color:var(--black);border-bottom:var(--border)}
+.logo{font-size:2rem;font-weight:1000;letter-spacing:-3px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:28px;list-style:none;font-weight:900}
+.nav-links a:hover{color:var(--orange)}
+.menu{display:none;border:var(--border);background:var(--yellow);padding:8px;font-weight:900}
+
+.hero{
+padding:100px 5vw;
+background:var(--peach);
+color:var(--black);
+border-bottom:var(--border);
+}
+.hero h1{
+font-size:clamp(5rem,13vw,13rem);
+line-height:.72;
+letter-spacing:-10px;
+}
+.hero p{
+max-width:600px;
+font-size:1.2rem;
+line-height:1.6;
+font-weight:700;
+margin-top:45px;
+}
+
+.process{
+padding:100px 5vw;
+}
+.step{
+display:grid;
+grid-template-columns:160px 1fr 1fr;
+gap:40px;
+padding:50px 0;
+border-bottom:2px solid #555;
+align-items:start;
+}
+.step:last-child{border-bottom:0}
+.num{
+font-size:5rem;
+font-weight:1000;
+color:var(--yellow);
+letter-spacing:-5px;
+}
+.step h2{
+font-size:clamp(2.5rem,5vw,5rem);
+line-height:.8;
+letter-spacing:-4px;
+}
+.step p{
+line-height:1.7;
+font-weight:600;
+max-width:500px;
+}
+.quote{
+padding:100px 5vw;
+background:var(--orange);
+color:var(--black);
+border-top:var(--border);
+border-bottom:var(--border);
+}
+.quote h2{
+font-size:clamp(3rem,8vw,8rem);
+line-height:.8;
+letter-spacing:-7px;
+}
+footer{padding:50px 5vw;font-weight:800}
+
+@media(max-width:800px){
+.nav-links{display:none;position:absolute;top:82px;left:0;width:100%;background:var(--cream);color:var(--black);padding:25px;flex-direction:column;border-bottom:var(--border)}
+.nav-links.show{display:flex}
+.menu{display:block}
+.step{grid-template-columns:1fr;gap:20px}
+.num{font-size:3rem}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+<a class="logo" href="index.html">MO<span>CHI</span>.</a>
+<button class="menu" onclick="toggleMenu()">MENU</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="work.html">Work</a></li>
+<li><a class="active" href="process.html">Process</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<header class="hero">
+<h1>HOW WE<br>MAKE<br><span>IT.</span></h1>
+<p>
+ไม่ว่าจะเป็น brand ใหม่ เว็บไซต์ใหม่
+หรือ campaign ใหม่ เราเริ่มจากคำถามที่ถูกต้อง
+ก่อนจะสร้างคำตอบที่แตกต่าง
+</p>
+</header>
+
+<main class="process">
+
+<section class="step">
+<div class="num">01</div>
+<h2>DISCOVER</h2>
+<p>
+เราทำความเข้าใจ business, audience,
+competitors และสิ่งที่ทำให้แบรนด์ของคุณแตกต่าง
+เพื่อหาแก่นของ project
+</p>
+</section>
+
+<section class="step">
+<div class="num">02</div>
+<h2>DEFINE</h2>
+<p>
+เปลี่ยนข้อมูลให้กลายเป็น creative direction
+positioning, concept และ visual territory
+ที่ชัดเจน
+</p>
+</section>
+
+<section class="step">
+<div class="num">03</div>
+<h2>DESIGN</h2>
+<p>
+สร้าง visual system, interface และ assets
+โดยให้ทุกองค์ประกอบทำงานร่วมกันอย่างมีเหตุผล
+</p>
+</section>
+
+<section class="step">
+<div class="num">04</div>
+<h2>DELIVER</h2>
+<p>
+ส่งมอบงานพร้อมระบบที่สามารถนำไปใช้งานจริง
+และต่อยอดได้ในอนาคต
+</p>
+</section>
+
+</main>
+
+<section class="quote">
+<h2>GOOD WORK<br>IS A TEAM<br>SPORT.</h2>
+</section>
+
+<footer>© 2026 MOCHI CREATIVE STUDIO</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
