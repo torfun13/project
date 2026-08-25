@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOCHI — Services</title>
+
+<style>
+:root{
+  --orange:#ff8a4c;
+  --peach:#ffc4a3;
+  --yellow:#ffd84d;
+  --cream:#fff4df;
+  --black:#171717;
+  --purple:#c9b8ff;
+  --border:3px solid var(--black);
+  --shadow:8px 8px 0 var(--black);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--black);
+}
+a{color:inherit;text-decoration:none}
+.nav{
+  padding:22px 5vw;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:var(--border);
+  background:var(--cream);
+  position:relative;
+  z-index:5;
+}
+.logo{font-size:2rem;font-weight:1000;letter-spacing:-3px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:28px;list-style:none;font-weight:900}
+.nav-links a:hover{color:var(--orange)}
+.menu{display:none;border:var(--border);background:var(--yellow);padding:8px;font-weight:900}
+
+.hero{
+  padding:100px 5vw 80px;
+  background:var(--orange);
+  border-bottom:var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{
+  font-size:clamp(5rem,13vw,13rem);
+  line-height:.75;
+  letter-spacing:-10px;
+  max-width:1000px;
+}
+.hero h1 span{color:var(--cream)}
+.hero p{
+  max-width:600px;
+  margin-top:45px;
+  font-size:1.2rem;
+  line-height:1.6;
+  font-weight:700;
+}
+.dot{
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:var(--yellow);
+  border:var(--border);
+  right:-60px;
+  bottom:-90px;
+}
+.services{
+  padding:100px 5vw;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
+}
+.service{
+  min-height:380px;
+  padding:35px;
+  border:var(--border);
+  box-shadow:var(--shadow);
+  border-radius:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.25s;
+}
+.service:hover{transform:translateY(-8px) rotate(1deg)}
+.service:nth-child(1){background:var(--yellow)}
+.service:nth-child(2){background:var(--peach)}
+.service:nth-child(3){background:var(--purple)}
+.service:nth-child(4){background:var(--orange)}
+.number{font-weight:1000}
+.service h2{
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:.85;
+  letter-spacing:-4px;
+}
+.service p{font-weight:600;line-height:1.6;max-width:600px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{
+  border:2px solid var(--black);
+  padding:8px 12px;
+  border-radius:50px;
+  font-size:.8rem;
+  font-weight:900;
+}
+footer{
+  background:var(--black);
+  color:var(--cream);
+  padding:70px 5vw;
+}
+.footer-title{
+  font-size:clamp(3rem,8vw,8rem);
+  line-height:.8;
+  letter-spacing:-7px;
+}
+.footer-bottom{
+  border-top:1px solid #555;
+  margin-top:60px;
+  padding-top:20px;
+}
+@media(max-width:800px){
+  .nav-links{display:none;position:absolute;top:82px;left:0;width:100%;background:var(--cream);padding:25px;flex-direction:column;border-bottom:var(--border)}
+  .nav-links.show{display:flex}
+  .menu{display:block}
+  .services{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+<a class="logo" href="index.html">MO<span>CHI</span>.</a>
+<button class="menu" onclick="toggleMenu()">MENU</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a class="active" href="services.html">Services</a></li>
+<li><a href="work.html">Work</a></li>
+<li><a href="process.html">Process</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="dot"></div>
+<h1>WHAT<br>WE <span>DO.</span></h1>
+<p>
+เราไม่ได้แค่ทำให้สิ่งต่าง ๆ ดูดี
+แต่สร้างระบบ visual และ digital experience
+ที่ทำให้แบรนด์ของคุณมีตัวตนชัดเจนขึ้น
+</p>
+</section>
+
+<section class="services">
+
+<article class="service">
+<div class="number">01 / BRAND</div>
+<div>
+<h2>BRAND<br>IDENTITY</h2>
+<p>สร้าง visual identity ที่มี personality ตั้งแต่ logo, color, typography ไปจนถึง brand system</p>
+<div class="tags">
+<span class="tag">Logo</span>
+<span class="tag">Identity</span>
+<span class="tag">Guideline</span>
+</div>
+</div>
+</article>
+
+<article class="service">
+<div class="number">02 / DIGITAL</div>
+<div>
+<h2>WEB<br>DESIGN</h2>
+<p>ออกแบบเว็บไซต์ที่สวย ใช้งานง่าย responsive และมี interaction ที่ทำให้ผู้ใช้จดจำ</p>
+<div class="tags">
+<span class="tag">UX/UI</span>
+<span class="tag">Web</span>
+<span class="tag">Prototype</span>
+</div>
+</div>
+</article>
+
+<article class="service">
+<div class="number">03 / CREATIVE</div>
+<div>
+<h2>ART<br>DIRECTION</h2>
+<p>กำหนด visual language สำหรับ campaign, content, photography และ social media</p>
+<div class="tags">
+<span class="tag">Campaign</span>
+<span class="tag">Content</span>
+<span class="tag">Visual</span>
+</div>
+</div>
+</article>
+
+<article class="service">
+<div class="number">04 / STRATEGY</div>
+<div>
+<h2>CREATIVE<br>STRATEGY</h2>
+<p>เปลี่ยน business goals ให้กลายเป็น creative direction ที่ชัดและนำไปใช้งานได้จริง</p>
+<div class="tags">
+<span class="tag">Research</span>
+<span class="tag">Positioning</span>
+<span class="tag">Strategy</span>
+</div>
+</div>
+</article>
+
+</section>
+
+<footer>
+<div class="footer-title">BIG IDEAS.<br>REAL RESULTS.</div>
+<div class="footer-bottom">© 2026 MOCHI CREATIVE STUDIO</div>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
