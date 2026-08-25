@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOCHI — Work</title>
+
+<style>
+:root{
+--orange:#ff8a4c;
+--peach:#ffc4a3;
+--yellow:#ffd84d;
+--cream:#fff4df;
+--black:#171717;
+--purple:#c9b8ff;
+--border:3px solid var(--black);
+--shadow:8px 8px 0 var(--black);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--black)}
+a{color:inherit;text-decoration:none}
+.nav{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--border);background:var(--cream)}
+.logo{font-size:2rem;font-weight:1000;letter-spacing:-3px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:28px;list-style:none;font-weight:900}
+.nav-links a:hover{color:var(--orange)}
+.menu{display:none;border:var(--border);background:var(--yellow);padding:8px;font-weight:900}
+
+.header{
+padding:100px 5vw 70px;
+background:var(--yellow);
+border-bottom:var(--border);
+}
+.header h1{
+font-size:clamp(5rem,13vw,13rem);
+line-height:.75;
+letter-spacing:-10px;
+}
+.header p{margin-top:35px;font-size:1.2rem;font-weight:700;max-width:600px;line-height:1.6}
+
+.projects{
+padding:90px 5vw;
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:30px;
+}
+.project{
+border:var(--border);
+box-shadow:var(--shadow);
+border-radius:25px;
+min-height:500px;
+padding:30px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+overflow:hidden;
+transition:.3s;
+}
+.project:hover{transform:translateY(-10px)}
+.project:nth-child(1){grid-column:span 7;background:var(--orange)}
+.project:nth-child(2){grid-column:span 5;background:var(--purple)}
+.project:nth-child(3){grid-column:span 5;background:var(--peach)}
+.project:nth-child(4){grid-column:span 7;background:var(--black);color:var(--cream)}
+.project:nth-child(5){grid-column:span 12;background:var(--yellow);min-height:380px}
+
+.project small{font-weight:1000}
+.project h2{
+font-size:clamp(3rem,6vw,7rem);
+letter-spacing:-6px;
+line-height:.8;
+}
+.project p{font-weight:700;line-height:1.5;max-width:500px}
+.arrow{
+font-size:2rem;
+align-self:flex-end;
+}
+
+footer{
+padding:70px 5vw;
+background:var(--orange);
+border-top:var(--border);
+}
+footer h2{
+font-size:clamp(3rem,8vw,8rem);
+letter-spacing:-7px;
+line-height:.8;
+}
+@media(max-width:800px){
+.nav-links{display:none;position:absolute;top:82px;left:0;width:100%;background:var(--cream);padding:25px;flex-direction:column;border-bottom:var(--border)}
+.nav-links.show{display:flex}
+.menu{display:block}
+.projects{display:block}
+.project{margin-bottom:30px;min-height:420px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+<a class="logo" href="index.html">MO<span>CHI</span>.</a>
+<button class="menu" onclick="toggleMenu()">MENU</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a class="active" href="work.html">Work</a></li>
+<li><a href="process.html">Process</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<header class="header">
+<h1>OUR<br>WORK.</h1>
+<p>
+เราเชื่อว่างานที่ดีควรมีทั้ง idea,
+personality และเหตุผลที่อยู่เบื้องหลังทุก visual
+</p>
+</header>
+
+<main class="projects">
+
+<article class="project">
+<small>01 / BRANDING</small>
+<div>
+<h2>PLAY<br>HOUSE</h2>
+<p>Brand identity สำหรับ creative community ที่อยากให้การทำงานสนุกขึ้น</p>
+</div>
+<div class="arrow">↗</div>
+</article>
+
+<article class="project">
+<small>02 / DIGITAL</small>
+<div>
+<h2>YELLOW<br>LAB</h2>
+<p>Digital experience สำหรับ experimental design studio</p>
+</div>
+<div class="arrow">↗</div>
+</article>
+
+<article class="project">
+<small>03 / CAMPAIGN</small>
+<div>
+<h2>GOOD<br>MOOD</h2>
+<p>Campaign ที่เปลี่ยนคำว่า “วันธรรมดา” ให้กลายเป็นวันดี ๆ</p>
+</div>
+<div class="arrow">↗</div>
+</article>
+
+<article class="project">
+<small>04 / E-COMMERCE</small>
+<div>
+<h2>BLACK<br>FRIDAY</h2>
+<p>Visual system และ e-commerce experience ที่กล้าต่างจากตลาด</p>
+</div>
+<div class="arrow">↗</div>
+</article>
+
+<article class="project">
+<small>05 / CREATIVE DIRECTION</small>
+<div>
+<h2>MAKE<br>NOISE.</h2>
+<p>Art direction และ campaign concept สำหรับแบรนด์รุ่นใหม่ที่ไม่อยากเหมือนใคร</p>
+</div>
+<div class="arrow">↗</div>
+</article>
+
+</main>
+
+<footer>
+<h2>YOUR BRAND<br>COULD BE NEXT.</h2>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
