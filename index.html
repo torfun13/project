@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOCHI — Creative Studio</title>
+  <meta name="description" content="MOCHI Creative Studio — Bold ideas, playful design.">
+
+  <style>
+    :root{
+      --orange:#ff8a4c;
+      --peach:#ffc4a3;
+      --yellow:#ffd84d;
+      --cream:#fff4df;
+      --black:#171717;
+      --white:#fffdf8;
+      --purple:#c9b8ff;
+      --border:3px solid var(--black);
+      --shadow:8px 8px 0 var(--black);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--cream);
+      color:var(--black);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    .nav{
+      width:100%;
+      padding:22px 5vw;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:relative;
+      z-index:10;
+      border-bottom:var(--border);
+      background:var(--cream);
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:1000;
+      letter-spacing:-3px;
+    }
+
+    .logo span{color:var(--orange)}
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      list-style:none;
+      font-weight:800;
+    }
+
+    .nav-links a{
+      position:relative;
+      padding:5px 0;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:0;
+      height:4px;
+      background:var(--orange);
+      transition:.25s;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after{width:100%}
+
+    .menu{
+      display:none;
+      border:var(--border);
+      background:var(--yellow);
+      padding:8px 12px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .hero{
+      min-height:calc(100vh - 85px);
+      padding:8vh 5vw;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      align-items:center;
+      gap:50px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      width:380px;
+      height:380px;
+      border-radius:50%;
+      background:var(--yellow);
+      position:absolute;
+      right:-120px;
+      top:-100px;
+      z-index:-1;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      background:var(--black);
+      color:var(--cream);
+      padding:10px 16px;
+      border-radius:50px;
+      font-weight:900;
+      margin-bottom:25px;
+      transform:rotate(-2deg);
+    }
+
+    h1{
+      font-size:clamp(4rem,9vw,9rem);
+      line-height:.82;
+      letter-spacing:-8px;
+      max-width:850px;
+      margin-bottom:35px;
+    }
+
+    h1 .orange{color:var(--orange)}
+    h1 .outline{
+      color:transparent;
+      -webkit-text-stroke:3px var(--black);
+    }
+
+    .hero-copy{
+      max-width:550px;
+      font-size:1.2rem;
+      line-height:1.6;
+      font-weight:600;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:var(--orange);
+      border:var(--border);
+      box-shadow:var(--shadow);
+      padding:16px 25px;
+      border-radius:12px;
+      font-weight:1000;
+      transition:.2s;
+    }
+
+    .btn:hover{
+      transform:translate(4px,4px);
+      box-shadow:4px 4px 0 var(--black);
+    }
+
+    .hero-art{
+      position:relative;
+      height:570px;
+    }
+
+    .shape{
+      position:absolute;
+      border:var(--border);
+    }
+
+    .shape.one{
+      width:350px;height:430px;
+      background:var(--orange);
+      border-radius:48% 52% 35% 65%;
+      transform:rotate(8deg);
+      top:50px;left:80px;
+      box-shadow:var(--shadow);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .shape.two{
+      width:210px;height:210px;
+      background:var(--yellow);
+      border-radius:50%;
+      right:20px;top:0;
+      z-index:2;
+      box-shadow:6px 6px 0 var(--black);
+      animation:float 5s ease-in-out infinite reverse;
+    }
+
+    .shape.three{
+      width:180px;height:250px;
+      background:var(--purple);
+      transform:rotate(-18deg);
+      left:0;bottom:40px;
+      z-index:3;
+      box-shadow:7px 7px 0 var(--black);
+    }
+
+    .sticker{
+      position:absolute;
+      right:30px;
+      bottom:60px;
+      background:var(--black);
+      color:var(--cream);
+      padding:25px;
+      width:160px;height:160px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      font-size:1.4rem;
+      font-weight:1000;
+      border-radius:50%;
+      transform:rotate(10deg);
+      z-index:4;
+    }
+
+    section{
+      padding:110px 5vw;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+      margin-bottom:55px;
+    }
+
+    .section-head h2{
+      font-size:clamp(3rem,6vw,6rem);
+      line-height:.85;
+      letter-spacing:-5px;
+    }
+
+    .section-head p{
+      max-width:420px;
+      font-weight:600;
+      line-height:1.6;
+    }
+
+    .intro{
+      background:var(--black);
+      color:var(--cream);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .intro::after{
+      content:"";
+      position:absolute;
+      width:300px;height:300px;
+      background:var(--orange);
+      border-radius:50%;
+      right:-100px;bottom:-150px;
+    }
+
+    .intro h2 span{color:var(--yellow)}
+
+    .work-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:30px;
+    }
+
+    .project{
+      min-height:430px;
+      border:var(--border);
+      border-radius:var(--radius);
+      padding:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.3s;
+    }
+
+    .project:hover{
+      transform:translateY(-8px) rotate(-1deg);
+    }
+
+    .project:nth-child(1){background:var(--orange)}
+    .project:nth-child(2){background:var(--yellow)}
+    .project:nth-child(3){
+      background:var(--peach);
+      grid-column:1 / -1;
+      min-height:330px;
+    }
+
+    .project-number{
+      font-size:1rem;
+      font-weight:1000;
+    }
+
+    .project h3{
+      font-size:clamp(2.5rem,5vw,5rem);
+      letter-spacing:-4px;
+      line-height:.9;
+    }
+
+    .project-bottom{
+      display:flex;
+      justify-content:space-between;
+      font-weight:900;
+      gap:20px;
+    }
+
+    footer{
+      background:var(--yellow);
+      border-top:var(--border);
+      padding:60px 5vw 30px;
+    }
+
+    .footer-big{
+      font-size:clamp(3rem,8vw,8rem);
+      letter-spacing:-7px;
+      line-height:.8;
+      font-weight:1000;
+      margin-bottom:60px;
+    }
+
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      border-top:var(--border);
+      padding-top:20px;
+      font-weight:800;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0) rotate(8deg)}
+      50%{transform:translateY(-18px) rotate(12deg)}
+    }
+
+    @media(max-width:800px){
+      .nav-links{
+        display:none;
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        background:var(--cream);
+        border-bottom:var(--border);
+        padding:25px 5vw;
+        flex-direction:column;
+      }
+
+      .nav-links.show{display:flex}
+      .menu{display:block}
+
+      .hero{
+        grid-template-columns:1fr;
+        padding-top:70px;
+      }
+
+      .hero-art{height:430px}
+      .shape.one{width:250px;height:320px;left:15%}
+      .shape.two{width:150px;height:150px}
+      .shape.three{width:130px;height:190px}
+
+      .work-grid{grid-template-columns:1fr}
+      .project:nth-child(3){grid-column:auto}
+      .section-head{display:block}
+      .section-head p{margin-top:25px}
+      .footer-row{display:block}
+      .footer-row div{margin-bottom:10px}
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a class="logo" href="index.html">MO<span>CHI</span>.</a>
+
+  <button class="menu" onclick="toggleMenu()">MENU</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">CREATIVE STUDIO ✦ 2026</span>
+
+      <h1>
+        MAKE<br>
+        <span class="orange">GOOD</span><br>
+        <span class="outline">NOISE.</span>
+      </h1>
+
+      <p class="hero-copy">
+        เราสร้างแบรนด์ เว็บไซต์ และประสบการณ์ดิจิทัล
+        ที่ทั้งโดดเด่น สนุก และมีความหมาย
+        สำหรับธุรกิจที่ไม่อยากกลมกลืนไปกับคนอื่น
+      </p>
+
+      <a class="btn" href="contact.html">เริ่มโปรเจกต์ →</a>
+    </div>
+
+    <div class="hero-art">
+      <div class="shape one"></div>
+      <div class="shape two"></div>
+      <div class="shape three"></div>
+      <div class="sticker">IDEAS<br>WITH<br>ATTITUDE ✦</div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="section-head">
+      <h2>WE MAKE<br><span>BRANDS MOVE.</span></h2>
+      <p>
+        จากไอเดียเล็ก ๆ สู่ identity ที่คนจำได้
+        เราผสม strategy, design และ technology
+        เพื่อสร้างสิ่งที่มี personality จริง ๆ
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>SELECTED<br>WORK</h2>
+      <p>บางส่วนจากงานที่เราเคยเปลี่ยนให้กลายเป็นสิ่งที่คนหยุดมอง</p>
+    </div>
+
+    <div class="work-grid">
+
+      <a class="project" href="work.html">
+        <div class="project-number">01 / BRANDING</div>
+        <h3>PLAY<br>HOUSE</h3>
+        <div class="project-bottom">
+          <span>Brand Identity</span>
+          <span>↗</span>
+        </div>
+      </a>
+
+      <a class="project" href="work.html">
+        <div class="project-number">02 / DIGITAL</div>
+        <h3>YELLOW<br>LAB</h3>
+        <div class="project-bottom">
+          <span>Web Design</span>
+          <span>↗</span>
+        </div>
+      </a>
+
+      <a class="project" href="work.html">
+        <div class="project-number">03 / CAMPAIGN</div>
+        <h3>GOOD<br>MOOD<br>CLUB</h3>
+        <div class="project-bottom">
+          <span>Campaign + Art Direction</span>
+          <span>↗</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-big">LET'S MAKE<br>SOMETHING.</div>
+
+  <div class="footer-row">
+    <div>© 2026 MOCHI STUDIO</div>
+    <div>HELLO@MOCHI.STUDIO</div>
+    <div>INSTAGRAM ↗</div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
